@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Checker</title>
+</head>
+<body>
+    <h2>Password Strength Checker</h2>
+
+    <form method="POST">
+        <input type="password" name="password" placeholder="Enter password" required>
+        <button type="submit">Check</button>
+    </form>
+
+    {% if result %}
+        <h3>Result</h3>
+        <p><b>Strength:</b> {{ result.strength }}</p>
+        <p><b>Entropy:</b> {{ result.entropy }}</p>
+        <p><b>Pattern Detected:</b> {{ result.pattern_detected }}</p>
+        <p><b>Estimated Crack Time:</b> {{ result.estimated_crack_time }}</p>
+    {% endif %}
+</body>
+</html>
